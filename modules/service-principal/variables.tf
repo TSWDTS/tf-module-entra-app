@@ -1,4 +1,4 @@
-variable "client_id" {
+variable "application_id" {
   description = "The client ID of the application for which to create a service principal."
   type        = string
 }
