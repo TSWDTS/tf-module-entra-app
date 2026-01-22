@@ -30,30 +30,30 @@ resource "azuread_application" "this" {
       dynamic "access_token" {
         for_each = lookup(var.optional_claims, "access_token", [])
         content {
-          additional_properties = lookup(var.optional_claims.access_token, "additional_properties", [])
-          essential             = lookup(var.optional_claims.access_token, "essential", null)
-          name                  = lookup(var.optional_claims.access_token, "name", [])
-          source                = lookup(var.optional_claims.access_token, "source", null)
+          additional_properties = lookup(access_token.value, "additional_properties", [])
+          essential             = lookup(access_token.value, "essential", null)
+          name                  = lookup(access_token.value, "name", null)
+          source                = lookup(access_token.value, "source", null)
         }
       }
 
       dynamic "id_token" {
         for_each = lookup(var.optional_claims, "id_token", [])
         content {
-          additional_properties = lookup(var.optional_claims.id_token, "additional_properties", null)
-          essential             = lookup(var.optional_claims.id_token, "essential", null)
-          name                  = lookup(var.optional_claims.id_token, "name", null)
-          source                = lookup(var.optional_claims.id_token, "source", null)
+          additional_properties = lookup(id_token.value, "additional_properties", null)
+          essential             = lookup(id_token.value, "essential", null)
+          name                  = lookup(id_token.value, "name", null)
+          source                = lookup(id_token.value, "source", null)
         }
       }
 
       dynamic "saml2_token" {
         for_each = lookup(var.optional_claims, "saml2_token", [])
         content {
-          additional_properties = lookup(var.optional_claims.saml2_token, "additional_properties", null)
-          essential             = lookup(var.optional_claims.saml2_token, "essential", null)
-          name                  = lookup(var.optional_claims.saml2_token, "name", null)
-          source                = lookup(var.optional_claims.saml2_token, "source", null)
+          additional_properties = lookup(saml2_token.value, "additional_properties", null)
+          essential             = lookup(saml2_token.value, "essential", null)
+          name                  = lookup(saml2_token.value, "name", null)
+          source                = lookup(saml2_token.value, "source", null)
         }
       }
     }
