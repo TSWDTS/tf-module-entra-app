@@ -30,30 +30,30 @@ resource "azuread_application" "this" {
       dynamic "access_token" {
         for_each = lookup(var.optional_claims, "access_token", [])
         content {
-          additional_properties = lookup(var.optional_claims.access_token, "additional_properties", [])
-          essential             = lookup(var.optional_claims.access_token, "essential", null)
-          name                  = lookup(var.optional_claims.access_token, "name", [])
-          source                = lookup(var.optional_claims.access_token, "source", null)
+          additional_properties = lookup(access_token.value, "additional_properties", [])
+          essential             = lookup(access_token.value, "essential", null)
+          name                  = lookup(access_token.value, "name", null)
+          source                = lookup(access_token.value, "source", null)
         }
       }
 
       dynamic "id_token" {
         for_each = lookup(var.optional_claims, "id_token", [])
         content {
-          additional_properties = lookup(var.optional_claims.id_token, "additional_properties", null)
-          essential             = lookup(var.optional_claims.id_token, "essential", null)
-          name                  = lookup(var.optional_claims.id_token, "name", null)
-          source                = lookup(var.optional_claims.id_token, "source", null)
+          additional_properties = lookup(id_token.value, "additional_properties", null)
+          essential             = lookup(id_token.value, "essential", null)
+          name                  = lookup(id_token.value, "name", null)
+          source                = lookup(id_token.value, "source", null)
         }
       }
 
       dynamic "saml2_token" {
         for_each = lookup(var.optional_claims, "saml2_token", [])
         content {
-          additional_properties = lookup(var.optional_claims.saml2_token, "additional_properties", null)
-          essential             = lookup(var.optional_claims.saml2_token, "essential", null)
-          name                  = lookup(var.optional_claims.saml2_token, "name", null)
-          source                = lookup(var.optional_claims.saml2_token, "source", null)
+          additional_properties = lookup(saml2_token.value, "additional_properties", null)
+          essential             = lookup(saml2_token.value, "essential", null)
+          name                  = lookup(saml2_token.value, "name", null)
+          source                = lookup(saml2_token.value, "source", null)
         }
       }
     }
@@ -144,19 +144,19 @@ resource "azuread_application" "this" {
 }
 
 resource "azuread_application_password" "this" {
-  count                 = local.generate_password ? 1 : 0
-  application_object_id = azuread_application.this.object_id
-  display_name          = var.display_name
-  end_date              = var.end_date
-  end_date_relative     = var.end_date_relative
-  rotate_when_changed   = var.rotate_when_changed
-  start_date            = var.start_date
+  count               = local.generate_password ? 1 : 0
+  application_id      = azuread_application.this.id
+  display_name        = var.display_name
+  end_date            = var.end_date
+  end_date_relative   = var.end_date_relative
+  rotate_when_changed = var.rotate_when_changed
+  start_date          = var.start_date
 }
 
 module "service_principal" {
   count                        = var.create_service_principal ? 1 : 0
   source                       = "./modules/service-principal"
-  application_id               = azuread_application.this.application_id
+  application_id               = azuread_application.this.client_id
   owners                       = var.sp_owners
   app_role_assignment_required = var.sp_app_role_assignment_required
   enterprise_tag               = var.sp_enterprise_tag
